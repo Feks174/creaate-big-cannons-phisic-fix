@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "dev.feks.cbccompactmountfix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CompactCannonMountBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
