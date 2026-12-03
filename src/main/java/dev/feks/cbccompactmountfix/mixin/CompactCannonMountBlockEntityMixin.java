@@ -41,13 +41,16 @@ public abstract class CompactCannonMountBlockEntityMixin {
 
     @Inject(method = "tick", at = @At("HEAD"), remap = false)
     private void cbccompactmountfix$tick(CallbackInfo ci) {
-        if (!this.cbccompactmountfix$reassemble || !(this.getLevel() instanceof ServerLevel slevel))
+        if (!this.cbccompactmountfix$reassemble)
+            return;
+        CompactCannonMountBlockEntity self = (CompactCannonMountBlockEntity) (Object) this;
+        if (!(self.getLevel() instanceof ServerLevel slevel))
             return;
         this.cbccompactmountfix$reassemble = false;
 
-        BlockState state = this.getBlockState();
+        BlockState state = self.getBlockState();
         Direction assemblyDirection = state.getValue(CompactCannonMountBlock.FACING).getOpposite();
-        BlockPos assemblyPos = this.getBlockPos().relative(assemblyDirection);
+        BlockPos assemblyPos = self.getBlockPos().relative(assemblyDirection);
         if (slevel.getSignal(assemblyPos, assemblyDirection) <= 0)
             return;
 
@@ -56,7 +59,7 @@ public abstract class CompactCannonMountBlockEntityMixin {
             this.cbccompactmountfix$setLastException(null);
         } catch (AssemblyException e) {
             this.cbccompactmountfix$setLastException(e);
-            this.sendData();
+            self.sendData();
         }
     }
 
