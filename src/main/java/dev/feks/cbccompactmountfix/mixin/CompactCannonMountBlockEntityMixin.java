@@ -60,7 +60,10 @@ public abstract class CompactCannonMountBlockEntityMixin {
             this.cbccompactmountfix$setLastException(null);
         } catch (AssemblyException e) {
             this.cbccompactmountfix$setLastException(e);
-            this.cbccompactmountfix$sendData();
+            try {
+                self.getClass().getMethod("sendData").invoke(self);
+            } catch (ReflectiveOperationException ignored) {
+            }
         }
     }
 
@@ -69,9 +72,6 @@ public abstract class CompactCannonMountBlockEntityMixin {
 
     @Accessor("lastException")
     public abstract void cbccompactmountfix$setLastException(AssemblyException exception);
-
-    @Invoker("sendData")
-    protected abstract void cbccompactmountfix$sendData();
 
     @Inject(method = "write(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V",
             at = @At("TAIL"), remap = false)
