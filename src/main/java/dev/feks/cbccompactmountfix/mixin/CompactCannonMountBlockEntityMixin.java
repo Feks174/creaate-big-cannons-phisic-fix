@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -43,7 +44,7 @@ public abstract class CompactCannonMountBlockEntityMixin {
     private void cbccompactmountfix$tick(CallbackInfo ci) {
         if (!this.cbccompactmountfix$reassemble)
             return;
-        CompactCannonMountBlockEntity self = (CompactCannonMountBlockEntity) (Object) this;
+        BlockEntity self = (BlockEntity) (Object) this;
         if (!(self.getLevel() instanceof ServerLevel slevel))
             return;
         this.cbccompactmountfix$reassemble = false;
@@ -59,7 +60,7 @@ public abstract class CompactCannonMountBlockEntityMixin {
             this.cbccompactmountfix$setLastException(null);
         } catch (AssemblyException e) {
             this.cbccompactmountfix$setLastException(e);
-            self.sendData();
+            this.cbccompactmountfix$sendData();
         }
     }
 
@@ -68,6 +69,9 @@ public abstract class CompactCannonMountBlockEntityMixin {
 
     @Accessor("lastException")
     public abstract void cbccompactmountfix$setLastException(AssemblyException exception);
+
+    @Invoker("sendData")
+    protected abstract void cbccompactmountfix$sendData();
 
     @Inject(method = "write(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V",
             at = @At("TAIL"), remap = false)
